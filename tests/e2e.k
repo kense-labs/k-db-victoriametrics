@@ -11,5 +11,8 @@ fn main() {
     let bad = db_victoriametrics::import_series(ms, 2, 42, ooo[..], 2);
     assert(!bad.ok && bad.rc == 2 && bad.req_id == 2 && ms.last_ts == 20);
     assert(db_victoriametrics::victoriametrics_diagnostic(bad.rc) == "out-of-order timestamp rejected");
+    // edge coverage
+    let inv = db_victoriametrics::import_series(ms, 0, 42, ts[..], 3);
+    assert(!inv.ok && inv.rc == 1 && db_victoriametrics::victoriametrics_diagnostic(inv.rc) == "invalid metric id or empty batch");
     print("E2E OK");
 }
