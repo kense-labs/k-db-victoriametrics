@@ -1,0 +1,8 @@
+{
+  "scope": "VictoriaMetrics 指标批次导入器，强制单序列时间戳非递减且重复时间戳去重覆盖，乱序整批拒绝。",
+  "domain": "批次大小 0..3、时间戳单调/重复/倒退组合共 36 组指标导入。",
+  "mutant": [
+    "        if ts[i] < prev_ts {",
+    "        if ts[i] <= prev_ts {"
+  ]
+}
