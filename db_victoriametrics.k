@@ -1,7 +1,7 @@
 namespace db_victoriametrics;
 
 import std;
-import .internal.core;
+import .internal.db_victoriametrics_core;
 
 struct MetricStore {
     last_ts: i64 = -1,
@@ -24,7 +24,7 @@ fn victoriametrics_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn import_series(ms: MetricStore&, req_id: i64, metric_id: i64, ts: const i64[:], count: i64) -> ImportReply {
-    if req_id <= 0 || !core::is_valid_metric(metric_id) || count <= 0 || count > ts.len {
+    if req_id <= 0 || !db_victoriametrics_core::is_valid_metric(metric_id) || count <= 0 || count > ts.len {
         return ImportReply { ok: false, rc: 1, req_id: req_id, .. };
     }
     var prev_ts = ms.last_ts;

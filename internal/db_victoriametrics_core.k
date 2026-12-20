@@ -1,4 +1,4 @@
-namespace core;
+namespace db_victoriametrics_core;
 
 import std;
 
