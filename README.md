@@ -1,6 +1,6 @@
 # k-db-victoriametrics
 
-K0654 · 指标导入接口 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0654 · 指标导入接口 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 VictoriaMetrics 指标批次导入器，强制单序列时间戳非递减且重复时间戳去重覆盖，乱序整批拒绝。
 
@@ -11,7 +11,7 @@ VictoriaMetrics 指标批次导入器，强制单序列时间戳非递减且重�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import db_victoriametrics;`：
 
 ```sh
-k add kense-labs/k-db-victoriametrics --version "^0.1.0"
+k add kense-labs/k-db-victoriametrics --version "^0.1.1"
 k lock
 k audit
 ```
