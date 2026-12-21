@@ -17,13 +17,13 @@ struct ImportReply {
     deduped:  i64  = 0,
 }
 
-fn victoriametrics_diagnostic(rc: i64) -> const u8[:] {
+inline fn victoriametrics_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid metric id or empty batch"; }
     return "out-of-order timestamp rejected";
 }
 
-fn import_series(ms: MetricStore&, req_id: i64, metric_id: i64, ts: const i64[:], count: i64) -> ImportReply {
+inline fn import_series(ms: MetricStore&, req_id: i64, metric_id: i64, ts: const i64[:], count: i64) -> ImportReply {
     if req_id <= 0 || !db_victoriametrics_core::is_valid_metric(metric_id) || count <= 0 || count > ts.len {
         return ImportReply { ok: false, rc: 1, req_id: req_id, .. };
     }
